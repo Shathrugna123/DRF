@@ -16,3 +16,8 @@ class Personserializer(serializers.Serializer):
         return instance
     def patch(self, instance, validated_data):
         return self.update(instance, validated_data)
+
+class personmodernserializer(serializers.ModelSerializer):
+    class Meta:
+        model = Person
+        fields = '__all__'
