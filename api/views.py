@@ -59,7 +59,9 @@ def multipleobj(request):
         return Response(serializer.data, status = status.HTTP_200_OK)
 
 
-class MultipleObjAPIView(APIView):
+class MultipleObjAPIView(GenericAPIView):
+    queryset = Person.objects.all()
+    serializer_class = personmodernserializer
     def get (self,request):
         
         data = Person.objects.all()
